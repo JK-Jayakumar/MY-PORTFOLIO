@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayakumar | Frontend Engineer – React.js Developer | Bangalore</title>
+  <meta name="description" content="Jayakumar is a Frontend Engineer with 3.5+ years of experience building scalable React.js web applications. Open to full-time roles in Bangalore and remote." />
+  <meta name="keywords" content="Frontend Engineer, React.js Developer, JavaScript, Web Developer, Bangalore, MERN Stack, Tailwind CSS, Node.js" />
+  <meta name="author" content="Jayakumar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; text-decoration: none;}
+    :root {
+      --bg: #fafaf8;
+      --white: #ffffff;
+      --black: #0f0f0f;
+      --ink: #1a1a1a;
+      --muted: #6b7280;
+      --dim: #9ca3af;
+      --border: #e8e8e4;
+      --border2: #d1d5db;
+      --accent: #1d4ed8;
+      --accent-light: #dbeafe;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --surface: #f3f4f6;
+      --surface2: #ececea;
+      --tag-bg: #f0f0ee;
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; line-height: 1.6; }
+    ::selection { background: #dbeafe; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+    /* ─────────────── NAV ─────────────── */
+    header {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(250,250,248,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { max-width: 1040px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 800; font-size: 15px; letter-spacing: -.3px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { background: var(--accent); color: #fff; padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 700; text-decoration: none; transition: opacity .2s; }
+    .nav-cta:hover { opacity: .85; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-cta {display: none;}
+      .nav-inner { padding: 0 20px; }
+    }
+
+    /* ─────────────── LAYOUT ─────────────── */
+    .page { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+    @media (max-width: 640px) { .page { padding: 0 20px; } }
+
+    /* ─────────────── HERO ─────────────── */
+    #hero { padding: 72px 0 64px; border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; }
+    .hero-status { display: inline-flex; align-items: center; gap: 7px; background: var(--green-bg); border: 1px solid #bbf7d0; color: var(--green); padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 24px; }
+    .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    h1.hero-name { font-family: 'DM Serif Display', serif; font-size: clamp(42px, 6vw, 68px); line-height: 1.05; letter-spacing: -.5px; color: var(--ink); margin-bottom: 6px; }
+    .hero-title { font-size: clamp(16px, 2vw, 20px); font-weight: 600; color: var(--accent); margin-bottom: 18px; letter-spacing: -.2px; }
+    .hero-desc { font-size: 15px; color: var(--muted); line-height: 1.8; max-width: 500px; margin-bottom: 32px; }
+    .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent); color: #fff; padding: 11px 24px; border-radius: 7px; font-size: 13.5px; font-weight: 700; text-decoration: none; transition: opacity .2s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary:hover { opacity: .85; }
+    .btn-secondary { background: var(--white); color: var(--ink); padding: 11px 22px; border-radius: 7px; font-size: 13.5px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--border2); transition: all .2s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    /* Right card */
+    .hero-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; min-width: 250px; }
+    .hc-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .hc-row:first-child { padding-top: 0; }
+    .hc-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .hc-label { color: var(--muted); font-weight: 500; }
+    .hc-val { font-weight: 700; color: var(--ink); }
+    .hc-badge { background: var(--accent-light); color: var(--accent); padding: 3px 10px; border-radius: 12px; font-size: 11.5px; font-weight: 700; }
+    @media (max-width: 780px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    /* ─────────────── SECTION HEADER ─────────────── */
+    .sec-header { padding: 64px 0 40px; border-bottom: 2px solid var(--ink); margin-bottom: 0; display: flex; align-items: baseline; justify-content: space-between; }
+    .sec-title { font-family: 'DM Serif Display', serif; font-size: clamp(24px,4vw,34px); color: var(--ink); }
+    .sec-count { font-size: 12px; color: var(--dim); font-weight: 500; letter-spacing: 1px; }
+
+    /* ─────────────── SKILLS ─────────────── */
+    #skills { border-bottom: 1px solid var(--border); padding-bottom: 64px; }
+    .skills-rows { display: flex; flex-direction: column; gap: 0; }
+    .skill-row { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--border); }
+    .skill-row:last-child { border-bottom: none; }
+    .skill-cat { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); padding-top: 6px; }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 6px 14px; background: var(--tag-bg); border: 1px solid var(--border2); border-radius: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink); transition: all .2s; cursor: default; }
+    .chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .chip.highlight { background: var(--accent-light); border-color: #93c5fd; color: var(--accent); }
+    @media (max-width: 540px) { .skill-row { grid-template-columns: 1fr; gap: 10px; } }
+
+    /* ─────────────── EXPERIENCE ─────────────── */
+    #experience { border-bottom: 1px solid var(--border); padding-bottom: 64px; }
+    .exp-items { display: flex; flex-direction: column; }
+    .exp-item { padding: 36px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-meta { }
+    .exp-company { font-weight: 800; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+    .exp-duration { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .exp-period { font-size: 12px; color: var(--dim); }
+    .exp-body { }
+    .exp-role { font-weight: 800; font-size: 18px; color: var(--ink); margin-bottom: 16px; }
+    .exp-bullets { display: flex; flex-direction: column; gap: 9px; }
+    .exp-bullet { font-size: 13.5px; color: var(--muted); line-height: 1.65; display: flex; align-items: flex-start; gap: 10px; }
+    .exp-bullet::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 7px; }
+    @media (max-width: 700px) { .exp-item { grid-template-columns: 1fr; gap: 14px; } }
+
+    /* ─────────────── PROJECTS ─────────────── */
+    #projects { border-bottom: 1px solid var(--border); padding-bottom: 64px; }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 4px; }
+    .proj-card { background: var(--white); border-radius: 12px; padding: 28px; transition: all .25s; cursor: default; }
+    .proj-card:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(29,78,216,.08); transform: translateY(-2px); }
+    .proj-thumb { background: var(--surface); border-radius: 8px; height: 160px; margin-bottom: 22px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+    /* mock screens */
+    .mock-dashboard { width: 88%; height: 88%; background: #1e2235; border-radius: 5px 5px 0 0; overflow: hidden; }
+    .mdb { height: 20px; background: #141726; display: flex; align-items: center; gap: 4px; padding: 0 8px; }
+    .mdd { width: 6px; height: 6px; border-radius: 50%; }
+    .mdc { padding: 8px; display: flex; flex-direction: column; gap: 5px; height: calc(100% - 20px); }
+    .mdl { height: 5px; background: rgba(255,255,255,.08); border-radius: 2px; }
+    .mdch { flex:1; background: rgba(29,78,216,.15); border-radius: 2px; position: relative; overflow: hidden; }
+    .mdch::after { content:''; position:absolute; bottom:0; left:0; right:0; height:55%; background: linear-gradient(to top, rgba(29,78,216,.35), transparent); }
+    .mock-chat2 { width: 88%; height: 88%; background: #f9fafb; border-radius: 5px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #e5e7eb; }
+    .mch { height: 24px; background: #1e2235; display: flex; align-items: center; padding: 0 10px; gap: 4px; }
+    .mcb { flex:1; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .mb { height: 8px; border-radius: 8px; background: #e5e7eb; }
+    .mb.me { background: #dbeafe; align-self: flex-end; width: 55%; }
+    .mb.them { width: 70%; }
+    .mb.s { width: 38%; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .proj-tag { padding: 3px 10px; background: var(--tag-bg); border: 1px solid var(--border); border-radius: 4px; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .proj-name { font-weight: 800; font-size: 17px; color: var(--ink); margin-bottom: 8px; }
+    .proj-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+    .proj-highlight { display: flex; align-items: flex-start; gap: 7px; padding: 10px 12px; background: var(--accent-light); border-radius: 6px; font-size: 12px; color: var(--accent); font-weight: 600; line-height: 1.5; }
+    @media (max-width: 640px) { .projects-grid { grid-template-columns: 1fr; } }
+
+    /* ─────────────── ABOUT ─────────────── */
+    #about { border-bottom: 1px solid var(--border); padding-bottom: 64px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding-top: 8px; }
+    .about-quote { font-family: 'DM Serif Display', serif; font-size: clamp(22px,3vw,30px); color: var(--ink); line-height: 1.35; font-style: italic; margin-bottom: 28px; }
+    .about-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .astat { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+    .astat-num { font-family: 'DM Serif Display', serif; font-size: 30px; color: var(--ink); }
+    .astat-lbl { font-size: 11.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .about-text { font-size: 14px; color: var(--muted); line-height: 1.85; }
+    .about-text p + p { margin-top: 14px; }
+    .about-text strong { color: var(--ink); font-weight: 700; }
+    .interest-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+    .itag { padding: 5px 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } .about-numbers { margin-bottom: 0; } }
+
+    /* ─────────────── CONTACT ─────────────── */
+    #contact { padding: 80px 0 100px; }
+    .contact-box { background: var(--ink); border-radius: 16px; padding: 56px; text-align: center; }
+    .contact-tag { display: inline-block; background: rgba(255,255,255,.1); color: rgba(255,255,255,.6); padding: 4px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px; }
+    .contact-heading { font-family: 'DM Serif Display', serif; font-size: clamp(28px,4vw,46px); color: #fff; margin-bottom: 12px; line-height: 1.15; }
+    .contact-sub { font-size: 14px; color: rgba(255,255,255,.55); max-width: 380px; margin: 0 auto 32px; line-height: 1.7; }
+    .contact-email { font-size: clamp(16px,2.5vw,22px); font-weight: 800; color: #60a5fa; text-decoration: none; display: block; margin-bottom: 36px; letter-spacing: -.3px; transition: color .2s; }
+    .contact-email:hover { color: #93c5fd; }
+    .contact-socials { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .soc-btn { display: flex; align-items: center; gap: 7px; padding: 10px 20px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.65); text-decoration: none; transition: all .2s; background: rgba(255,255,255,.05); }
+    .soc-btn:hover { border-color: rgba(255,255,255,.3); color: #fff; }
+    @media (max-width: 640px) { .contact-box { padding: 40px 24px; } }
+
+    /* ─────────────── FOOTER ─────────────── */
+    footer { border-top: 1px solid var(--border); padding: 24px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--dim); flex-wrap: wrap; gap: 10px; max-width: 1040px; margin: 0 auto; }
+    footer a { color: var(--dim); text-decoration: none; transition: color .2s; }
+    footer a:hover { color: var(--ink); }
+
+    /* ─────────────── REVEAL ─────────────── */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .rd1 { transition-delay: .1s; } .rd2 { transition-delay: .2s; } .rd3 { transition-delay: .28s; }
+
+    /* ─────────────── PRINT / ATS ─────────────── */
+    @media print {
+      header, footer { display: none; }
+      .reveal { opacity: 1; transform: none; }
+      body { background: #fff; color: #000; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════ HEADER NAV ════ -->
+<header>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo"></a>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:jayakumarannadurai327@gmail.com" class="nav-cta">Hire Me</a>
+  </div>
+</header>
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+  <div class="page">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-status reveal"><span class="hero-dot"></span> Open to Full-Time Roles</div>
+        <h1 class="hero-name reveal rd1">Jayakumar Annadurai</h1>
+        <p class="hero-title reveal rd2">Frontend Engineer &amp; React.js Developer </p>
+        <p class="hero-desc reveal rd3">I build scalable, accessible, and high-performance web applications with React.js. 3.5+ years delivering production-grade interfaces for real-estate, media, and product companies.</p>
+        <div class="hero-ctas reveal rd3">
+          <a href="#projects" class="btn-primary">View My Work →</a>
+          <a href="#contact" class="btn-secondary">✉ Get in Touch</a>
+          <a href="./Jayakumar_Annadurai_React_Developer.pdf" download class="btn-secondary">⬇ Resume</a>
+        </div>
+      </div>
+      <div class="reveal rd2">
+        <div class="hero-card">
+          <div class="hc-row"><span class="hc-label">Location</span><span class="hc-val">Bangalore, India</span></div>
+          <div class="hc-row"><span class="hc-label">Experience</span><span class="hc-val">3.5+ Years</span></div>
+          <div class="hc-row"><span class="hc-label">Speciality</span><span class="hc-val">React.js, MERN</span></div>
+          <div class="hc-row"><span class="hc-label">Role Type</span><span class="hc-val">Full-time / Remote</span></div>
+          <div class="hc-row"><span class="hc-label">Status</span><span class="hc-badge">✓ Available Now</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SKILLS ════ -->
+<section id="skills">
+  <div class="page">
+    <div class="sec-header reveal">
+      <h2 class="sec-title">Technical Skills</h2>
+      <!-- <span class="sec-count">ATS-Keyword Optimised</span> -->
+    </div>
+    <div class="skills-rows">
+      <div class="skill-row reveal">
+        <div class="skill-cat">Frontend</div>
+        <div class="skill-chips">
+          <span class="chip">React.js</span>
+          <span class="chip">JavaScript (ES6+)</span>
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">SCSS / Sass</span>
+          <span class="chip">Tailwind CSS</span>
+          <span class="chip">Ant Design</span>
+          <span class="chip">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-row reveal">
+        <div class="skill-cat">Backend</div>
+        <div class="skill-chips">
+          <span class="chip">Node.js</span>
+          <span class="chip">Express.js</span>
+          <span class="chip">REST API Development</span>
+          <span class="chip">JWT Authentication</span>
+        </div>
+      </div>
+      <div class="skill-row reveal">
+        <div class="skill-cat">Database</div>
+        <div class="skill-chips">
+          <span class="chip">MongoDB</span>
+          <span class="chip">Mongoose ODM</span>
+        </div>
+      </div>
+      <div class="skill-row reveal">
+        <div class="skill-cat">Tools & Workflow</div>
+        <div class="skill-chips">
+          <span class="chip">Git</span>
+          <span class="chip">Bitbucket</span>
+          <span class="chip">Vite</span>
+          <span class="chip">Postman</span>
+          <span class="chip">Figma</span>
+        </div>
+      </div>
+      <div class="skill-row reveal">
+        <div class="skill-cat">Core Concepts</div>
+        <div class="skill-chips">
+          <span class="chip">Responsive Web Design</span>
+          <span class="chip">Performance Optimisation</span>
+          <span class="chip">Component Architecture</span>
+          <span class="chip">Cross-Browser Compatibility</span>
+          <span class="chip">SEO Best Practices</span>
+          <span class="chip">Agile / Scrum</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ EXPERIENCE ════ -->
+<section id="experience">
+  <div class="page">
+    <div class="sec-header reveal">
+      <h2 class="sec-title">Work Experience</h2>
+      <span class="sec-count">3.5 Years · 2 Companies</span>
+    </div>
+    <div class="exp-items">
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">The Hindu Group – Roofandfloor</div>
+          <div class="exp-duration">2 Years 2 Months</div>
+          <div class="exp-period">Feb 2023 – Mar 2025</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Software Engineer (Frontend)</div>
+          <div class="exp-bullets">
+            <div class="exp-bullet">Redesigned and rebuilt the core UI/UX using React.js and Ant Design, significantly improving user engagement and reducing bounce rate across property listing pages.</div>
+            <div class="exp-bullet">Built role-based dashboards with dynamic data views for internal agents, admin teams, and end-users, enabling streamlined workflows and better data visibility.</div>
+            <div class="exp-bullet">Enhanced the Resale and Rental modules with new filtering, sorting, and listing features — improving usability for thousands of daily active users.</div>
+            <div class="exp-bullet">Implemented dynamic, SEO-optimised Property Details Pages that improved organic search visibility and user retention.</div>
+            <div class="exp-bullet">Refactored legacy frontend code into a scalable, reusable component library, reducing duplication and cutting feature development time.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal rd1">
+        <div class="exp-meta">
+          <div class="exp-company">Outstager Consultancy Services</div>
+          <div class="exp-duration">1 Year 2 Months</div>
+          <div class="exp-period">Nov 2021 – Dec 2022</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Software Engineer (Frontend)</div>
+          <div class="exp-bullets">
+            <div class="exp-bullet">Developed Storyflics — a child-friendly video platform — with a fully responsive React.js frontend, handling video playback, age-gating, and content management.</div>
+            <div class="exp-bullet">Built a browser-based short-video editing tool with features including trim, filters, transitions, and audio overlay, enabling non-technical users to create content without native apps.</div>
+            <div class="exp-bullet">Improved page load performance by implementing lazy loading, code splitting, and React memoisation — reducing initial load time by up to 40%.</div>
+            <div class="exp-bullet">Delivered pixel-accurate, responsive interfaces across all screen sizes, collaborating closely with designers from Figma prototype to production.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════ PROJECTS ════ -->
+<section id="projects">
+  <div class="page">
+    <div class="sec-header reveal">
+      <h2 class="sec-title">Featured Projects</h2>
+      <span class="sec-count">02 Projects</span>
+    </div>
+    <div class="projects-grid">
+
+      <div class="proj-card reveal">
+        <a target="_blank" href="https://product-store-3ih4.onrender.com/">
+        <div class="proj-thumb">
+          <img width="430" src="./image/project1.png" alt="ProductHub">
+           <!-- <img width="430" src="https://cdn.hashnode.com/res/hashnode/image/upload/v1678629817722/fe1bd47f-f02d-4a68-8500-c6e1def5d3e3.png"/> -->
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">React.js</span>
+          <span class="proj-tag">Node.js</span>
+          <span class="proj-tag">Express.js</span>
+          <span class="proj-tag">MongoDB</span>
+          <span class="proj-tag">Chakra UI</span>
+          <span class="proj-tag">Vite</span>
+        </div>
+        <div class="proj-name">ProductHub</div>
+        <p class="proj-desc">Full-stack MERN product management application with complete CRUD operations, REST APIs, MongoDB integration, and a responsive UI with light/dark mode toggle.</p>
+        <div class="proj-highlight">📦 Full-stack app — demonstrates end-to-end development capability from database to UI</div>
+        </a>
+      </div>
+
+      <div class="proj-card reveal rd1">
+        <a target="_blank" href="https://livly-chat-video-call-1.onrender.com/login">
+        <div class="proj-thumb">
+          <img width="430" src="./image/project2.png" alt="Chat App">
+          <!-- <img width="430" src="https://cdn.hashnode.com/res/hashnode/image/upload/v1678629817722/fe1bd47f-f02d-4a68-8500-c6e1def5d3e3.png"/> -->
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">React.js</span>
+          <span class="proj-tag">Node.js</span>
+          <span class="proj-tag">MongoDB</span>
+          <span class="proj-tag">Tailwind CSS</span>
+          <span class="proj-tag">JWT</span>
+          <span class="proj-tag">GetStream</span>
+        </div>
+        <div class="proj-name">Realtime Chat/ Video Call &amp; Social Platform</div>
+        <p class="proj-desc">Real-time communication app with JWT authentication, instant messaging, friends system, video calling via GetStream, protected routes, and theme customisation.</p>
+        <div class="proj-highlight">💬 Real-time architecture — demonstrates WebSocket, auth flows, and third-party API integration</div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════ ABOUT ════ -->
+<section id="about">
+  <div class="page">
+    <div class="sec-header reveal">
+      <h2 class="sec-title">About Me</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="about-quote reveal">"I care about writing clean code, shipping fast, and building things that users actually enjoy using."</p>
+        <div class="about-numbers reveal rd1">
+          <div class="astat"><div class="astat-num">3.5+</div><div class="astat-lbl">Years of Experience</div></div>
+          <div class="astat"><div class="astat-num">2</div><div class="astat-lbl">Companies</div></div>
+          <div class="astat"><div class="astat-num">10+</div><div class="astat-lbl">Projects Delivered</div></div>
+          <div class="astat"><div class="astat-num">∞</div><div class="astat-lbl">Cups of Coffee</div></div>
+        </div>
+      </div>
+      <div class="about-text reveal rd2">
+        <p>I'm a <strong>Frontend Engineer</strong> based in Bangalore with 3.5 years of professional experience building scalable web applications. My core expertise is in <strong>React.js and JavaScript</strong>, and I have a strong track record of translating design into production-ready, accessible, and performant interfaces.</p>
+        <p>I've worked across <strong>real-estate tech</strong> at The Hindu Group's Roofandfloor and <strong>video-stream</strong> at Outstager, giving me experience with both content-heavy platforms and interactive, data-driven products.</p>
+        <p>Beyond frontend, I've built full-stack projects with <strong>Node.js, Express.js, and MongoDB</strong>, so I can collaborate closely with backend teams and own full features independently when needed.</p>
+        <div class="interest-tags">
+          <span class="itag">Performance Optimisation</span>
+          <span class="itag">Clean Code</span>
+          <span class="itag">Accessibility</span>
+          <span class="itag">Component Architecture</span>
+          <span class="itag">Open Source</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CONTACT ════ -->
+<section id="contact">
+  <div class="page">
+    <div class="contact-box reveal">
+      <div class="contact-tag">Available for Hire</div>
+      <h2 class="contact-heading">Let's build something great together.</h2>
+      <p class="contact-sub">I'm open to full-time frontend engineering roles and interesting freelance projects. Based in Bangalore — open to remote.</p>
+      <a href="mailto:jayakumar@example.com" class="contact-email">jayakumarannadurai327@gmail.com</a>
+      <div class="contact-socials">
+        <a href="https://github.com/JK-Jayakumar?tab=repositories" target="_blank" class="soc-btn">⬡ GitHub</a>
+        <a href="https://www.linkedin.com/in/jayakumarannadurai/" target="_blank" class="soc-btn">in LinkedIn</a>
+        <a href="./Jayakumar_Annadurai_React_Developer.pdf" download class="soc-btn">↓ Download Resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <span>© 2025 Jayakumar · Frontend Engineer · Bangalore, India</span>
+  <span>React.js · JavaScript · Node.js · MongoDB</span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
